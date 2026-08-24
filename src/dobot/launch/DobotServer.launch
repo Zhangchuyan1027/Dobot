@@ -1,0 +1,10 @@
+<launch>
+    <arg name="dobot_serial" default="/dev/port3" />
+    <node name="DobotServer" pkg="dobot" type="DobotServer" output="screen" >
+	<param name="dobot_serial" value="$(arg dobot_serial)" />
+    </node>
+    
+    <!--node name="DobotClient_Control" pkg="dobot" type="DobotClient_Control" output="screen" /-->
+    
+    <!--node name="cameral_to_dobot_tf" pkg="dobot" type="cameral_to_dobot_tf" output="screen" /-->
+</launch>

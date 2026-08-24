@@ -1,0 +1,72 @@
+shutdown_costmaps: false
+
+controller_frequency: 4.0
+controller_patience: 2 # 3.0
+
+planner_frequency: 1.0
+planner_patience: 2
+
+oscillation_timeout: 15.0
+oscillation_distance: 0.2
+
+# Planner selection
+# base_global_planner: "global_planner/GlobalPlanner"  
+# base_global_planner: a_better_star/GlobalPlanner
+base_global_planner: "pso_planner/globalMotionPlannerROS"
+
+base_local_planner: "teb_local_planner/TebLocalPlannerROS"
+# base_local_planner: eband_local_planner/EBandPlannerROS
+# base_local_planner: "dwa_local_planner/DWAPlannerROS" 
+
+max_planning_retries: 1
+
+recovery_behavior_enabled: true
+clearing_rotation_allowed: true
+
+useMagnetometer: False
+auto_update_: False
+particle_range: 1.0
+angle_tolerance: 0.05
+
+recovery_behaviors:
+ #- name: 'conservative_reset'
+  #  type: 'clear_costmap_recovery/ClearCostmapRecovery'
+  - name: 'aggressive_reset'
+    type: 'clear_costmap_recovery/ClearCostmapRecovery'
+  #- name: 'super_reset'
+   # type: 'clear_costmap_recovery/ClearCostmapRecovery'
+  - name: 'clearing_rotation'
+    type: 'rotate_recovery/RotateRecovery'
+  #- name: 'move_slow_and_clear'
+    #type: 'move_slow_and_clear/MoveSlowAndClear'
+    
+conservative_reset:
+  reset_distance: 3.0
+  #layer_names: [static_layer, obstacle_layer, inflation_layer]
+  layer_names: [obstacle_layer]
+
+aggressive_reset:
+  reset_distance: 0.3
+  # reset_distance: 0.15
+  #layer_names: [static_layer, obstacle_layer, inflation_layer]
+  layer_names: [obstacle_layer]
+
+super_reset:
+  reset_distance: 5.0
+  #layer_names: [static_layer, obstacle_layer, inflation_layer]
+  layer_names: [obstacle_layer]
+
+move_slow_and_clear:
+  clearing_distance: 0.3
+  limited_trans_speed: 0.05
+  limited_rot_speed: 0.4
+  limited_distance: 0.1
+
+#旋转恢复行为参数
+TrajectoryPlannerROS:
+   yaw_goal_tolerance: 0.1 #0.05 #控制器在实现其目标时偏航/旋转的弧度公差
+   acc_lim_theta: 3.2 #3.2 #机器人的旋转加速度限制，单位为弧度/秒^2
+   max_vel_theta: 0.3 #1.0 #机器人允许的最大旋转速度，单位为弧度/秒
+   min_in_place_vel_theta: 0.25 #0.4 #以弧度/秒执行就地旋转时基座允许的最小旋转速度
+
+

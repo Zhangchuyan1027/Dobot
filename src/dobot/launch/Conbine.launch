@@ -1,0 +1,6 @@
+<launch>
+    <include file="$(find dashgo_nav)/launch/navigation_imu_2.launch"/>
+    <include file="$(find dobot)/launch/DobotServer.launch"/>
+    <include file="$(find probot_vision)/launch/usb_cam_in_hand.launch"/>
+
+</launch>
